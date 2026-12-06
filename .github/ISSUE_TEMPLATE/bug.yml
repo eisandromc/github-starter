@@ -1,0 +1,18 @@
+name: Reportar problema
+description: Registre um erro que possa ser reproduzido.
+title: "[Bug] "
+body:
+  - type: textarea
+    id: comportamento
+    attributes:
+      label: Comportamento observado e esperado
+      description: Descreva o que aconteceu e o que deveria acontecer.
+    validations:
+      required: true
+  - type: textarea
+    id: reproducao
+    attributes:
+      label: Passos para reproduzir
+      description: Informe versão, ambiente e comandos quando relevantes. Remova credenciais e dados pessoais.
+    validations:
+      required: true

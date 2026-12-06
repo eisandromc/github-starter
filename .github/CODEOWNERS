@@ -1,0 +1,14 @@
+# Responsáveis por revisão. Em Settings, a aprovação de Code Owners só é
+# exigida se a regra "Require review from Code Owners" estiver ativa.
+# Troque @eisandromc por um time (@org/mantenedores) quando houver equipe.
+# O último padrão que corresponde ao arquivo prevalece.
+
+/.github/                          @eisandromc
+/.githooks/                        @eisandromc
+/.ia/                              @eisandromc
+/.editorconfig                    @eisandromc
+/.gitattributes                    @eisandromc
+/.gitignore                        @eisandromc
+/.gitmessage                       @eisandromc
+/scripts/validar-base.sh           @eisandromc
+/scripts/validar-titulo-commit.sh  @eisandromc

@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+
+# Durante um merge local, preserve a mensagem técnica gerada pelo Git.
+if git rev-parse -q --verify MERGE_HEAD >/dev/null; then
+  exit 0
+fi
+
+titulo=$(sed -n '1p' "$1")
+exec sh scripts/validar-titulo-commit.sh "$titulo"
