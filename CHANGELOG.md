@@ -23,4 +23,4 @@ Em um derivado, inicie aqui o histórico do projeto no primeiro PR de adoção e
 
 ### Impacto para derivados e migração
 
-Primeira versão em preparação. A publicação de `v1.0.0` depende do aceite do piloto e de decisão de licença.
+O starter está habilitado como template. Aplique Rulesets, Actions e segurança em cada derivado conforme [`docs/adocao.md`](docs/adocao.md). A publicação de `v1.0.0` foi adiada por decisão do mantenedor.
