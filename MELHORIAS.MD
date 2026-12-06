@@ -16,7 +16,7 @@ Auditoria de 06/12/2026 do repositório `eisandromc/github-starter` e da estrutu
 
 As observações da coluna GitHub vêm de consultas de leitura ao remoto e à API. [Repositório](https://github.com/eisandromc/github-starter) · [Metadados públicos](https://api.github.com/repos/eisandromc/github-starter) · [Rulesets públicos](https://api.github.com/repos/eisandromc/github-starter/rulesets) · [Workflows](https://api.github.com/repos/eisandromc/github-starter/actions/workflows) · [Reporte privado](https://api.github.com/repos/eisandromc/github-starter/private-vulnerability-reporting)
 
-## Corrigido no workspace
+## Estrutura integrada
 
 - Preparado o ruleset de branch única com squash, PR obrigatório, conversas resolvidas e bloqueio de exclusão e force push. O perfil de promoção usa merge commit nas chegadas a `test` e `main`.
 - Corrigidas as orientações de bootstrap e merge. Derivados com promoção criam as branches a partir do mesmo `main` e mantêm a exclusão automática de branches desligada para preservar `develop` e `test`. [Templates](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template) · [Exclusão automática](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-the-automatic-deletion-of-branches)
@@ -25,9 +25,9 @@ As observações da coluna GitHub vêm de consultas de leitura ao remoto e à AP
 
 ## P0 · Concluir a adoção no GitHub
 
-Execute na ordem abaixo e registre os links dos PRs e das execuções do piloto. O [`guia de adoção`](docs/adocao.md) detalha a configuração e os casos de teste.
+Esta é a ordem de configuração e os critérios para repetir a adoção. O [`guia de adoção`](docs/adocao.md) detalha os casos de teste.
 
-| Ordem | Ação pendente | Critério de aceite |
+| Ordem | Ação | Critério de aceite |
 | --- | --- | --- |
 | 1 | **General → Pull Requests**. Neste repositório, habilitar squash e merge commit, desabilitar rebase e exclusão automática e usar o título do PR como mensagem padrão do squash. | PR de trabalho entra em `develop` por squash. Promoções entram em `test` e `main` por merge commit e preservam as branches. |
 | 2 | **Rules → Rulesets**. Importar [`proteger-main-e-test.json`](.github/rulesets/proteger-main-e-test.json) no starter. Em derivados com apenas `main`, importar [`proteger-main.json`](.github/rulesets/proteger-main.json). Conferir regras herdadas, plano e bypass. | Regras ativas, com zero aprovações no modo solo ou um revisor elegível no modo equipe. PR exigido, conversas resolvidas, exclusão e force push bloqueados nas branches-alvo. |
@@ -36,12 +36,32 @@ Execute na ordem abaixo e registre os links dos PRs e das execuções do piloto.
 | 5 | Rodar PR com `estrutura-git` e, após o primeiro sucesso, torná-lo obrigatório com origem **GitHub Actions**, se disponível. | Check verde libera o merge quando as demais condições estão atendidas. Check vermelho impede merge. |
 | 6 | **Security / Advanced Security**. Ativar reporte privado no starter público e designar responsável. Verificar dependency graph, Dependabot alerts e security updates, secret scanning e push protection de acordo com o plano. Definir o canal dos derivados privados. | Cada controle tem estado confirmado. O canal de reporte está disponível, testado e documentado no `SECURITY.md`. |
 | 7 | Aprovar os termos de reutilização e adicionar a licença decidida pelo mantenedor. Conferir escrita de `CODEOWNERS`, acesso de colaboradores e convenções de triagem. | README, licença e responsáveis refletem as decisões aprovadas. |
-| 8 | Habilitar **Template repository** em **General** e criar um derivado piloto a partir da branch padrão. Repetir a configuração aplicável no destino. | O derivado funciona em clone limpo. Issue e PR carregam os modelos, o check executa e a proteção rejeita push direto no repositório de teste. |
+| 8 | Habilitar **Template repository** em **General** e criar um derivado piloto a partir da branch padrão. Repetir a configuração aplicável no destino. | O derivado funciona em clone limpo. Issue e PR carregam os modelos, o check executa e a proteção rejeita push de mudança sem PR no repositório de teste. |
 | 9 | Após o piloto, publicar `v1.0.0` a partir do commit aceito em `main` e registrar como os derivados identificam sua origem. | Tag, release e changelog apontam para o commit validado e documentam a adoção. |
 
 Em 06/12/2026, o mantenedor decidiu manter o repositório sem licença e adiar a release pública. A tag estável `v1.0.0` fica pendente dessa decisão. Registre a evidência do piloto pelo commit de origem mesmo antes da primeira release.
 
 Em derivados privados, confirme o plano antes de adotar o fluxo. Use proteção clássica se for a opção disponível e registre o que ela consegue impor. Preserve a execução do check obrigatório em todo PR para as branches protegidas e dê a ele um nome exclusivo. [Rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets) · [Checks obrigatórios](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks) · [Licenciamento](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)
+
+### Aplicação em 06/12/2026
+
+| P0 | Resultado confirmado |
+| --- | --- |
+| 1 · Merge | Squash e merge commit habilitados no starter. Rebase e exclusão automática desabilitados. O squash usa o título do PR. [Configuração do repositório](https://github.com/eisandromc/github-starter/settings) |
+| 2 e 5 · Proteção | O ruleset `28893832` está ativo em `main` e `test`, com PR e conversas resolvidas, bloqueios de force push e exclusão, sem atores de bypass. Exige `estrutura-git` da integração GitHub Actions. [Rulesets](https://github.com/eisandromc/github-starter/rules) |
+| 3 · Actions | Token padrão de leitura, criação e aprovação de PR por Actions desabilitadas e aprovação exigida para execução de PRs de forks de colaboradores externos. Apenas `actions/checkout` está na lista de Actions externas permitidas e seu SHA completo é obrigatório. [Configuração do Actions](https://github.com/eisandromc/github-starter/settings/actions) |
+| 4 · Integração | PR de trabalho integrado por squash em `develop`. Promoções para `test` e `main` por merge commit, com as branches permanentes preservadas. O primeiro ciclo levou a base ao commit `24c7539` em `main`. [PR #1](https://github.com/eisandromc/github-starter/pull/1) · [PR #2](https://github.com/eisandromc/github-starter/pull/2) · [PR #3](https://github.com/eisandromc/github-starter/pull/3) |
+| 6 · Segurança | Reporte privado, alertas e atualizações de segurança do Dependabot, secret scanning e push protection ativos no starter. Dependency Graph respondeu via SBOM. `@eisandromc` é o responsável pela triagem. Cada derivado privado define seu canal com o próprio mantenedor. [Política de segurança](.github/SECURITY.md) |
+| 7 · Governança | GitHub confirmou `CODEOWNERS` sem erros, acesso administrativo do mantenedor e rótulos `bug`, `enhancement` e `documentation`. A licença foi adiada pelo mantenedor. |
+| 8 · Template e piloto | Template habilitado. Derivado privado criado com apenas `main` e árvore idêntica ao commit `24c753993e0927b6e3a003acb37faf03ce25af51`. O ruleset de branch única está ativo no piloto. [Piloto privado](https://github.com/eisandromc/github-starter-piloto-p0) |
+| 9 · Versão | Tag estável e release pública `v1.0.0` adiadas pelo mantenedor. A origem do piloto foi registrada pelo SHA do starter. |
+
+### Evidência do piloto
+
+- `sh scripts/validar-base.sh` passou no clone limpo do derivado. O GitHub identificou o template de PR no perfil da comunidade. Os dois formulários estavam na branch padrão, com dois campos obrigatórios cada, e `CODEOWNERS` estava sem erros. A abertura interativa dos formulários e o preenchimento automático do corpo do PR ficaram sem validação devido à indisponibilidade do acesso ao navegador.
+- Um commit novo sem PR foi recusado com `GH013` e o SHA de `main` ficou intacto. No ensaio anterior, o GitHub aceitou uma atualização já associada a um PR com CI verde e registrou esse PR como integrado. O guia agora especifica um commit sem PR para verificar a exigência de revisão. [Regras de PR](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets)
+- O PR do piloto ficou bloqueado quando o título era inválido e quando faltava um formulário obrigatório. Após a correção do título e a restauração do arquivo, o check voltou a passar. O squash preservou o título válido e resultou no commit `a7ea20d`. [PR do piloto](https://github.com/eisandromc/github-starter-piloto-p0/pull/2) · [Título inválido](https://github.com/eisandromc/github-starter-piloto-p0/actions/runs/47713192273) · [Título corrigido](https://github.com/eisandromc/github-starter-piloto-p0/actions/runs/47713212644) · [Formulário ausente](https://github.com/eisandromc/github-starter-piloto-p0/actions/runs/47713236475) · [Formulário restaurado](https://github.com/eisandromc/github-starter-piloto-p0/actions/runs/47713265851)
+- O piloto privado tem Dependabot e Dependency Graph ativos. A recepção de um reporte privado real ficou fora do ensaio, e cada mantenedor precisa validar o canal que escolher para seu derivado privado.
 
 ## P1 · Inicializar cada projeto
 
@@ -71,4 +91,4 @@ Os exemplos de CI e Dependabot estão em [`docs/perfis.md`](docs/perfis.md). Os 
 
 - `sh scripts/validar-base.sh` passou em clone limpo criado a partir de uma cópia isolada. A remoção temporária de um formulário e a alteração do modo do hook foram rejeitadas. O hook aceitou um commit no padrão e bloqueou um com título inválido.
 - `sh -n`, `actionlint` v1.7.11, leitura do YAML com Ruby, verificações de JSON com `jq`, links internos e `git diff --check` passaram. O SHA de `actions/checkout` foi conferido com a tag `v7.0.1`.
-- Importação dos rulesets, interface de Issues e PRs, execução em GitHub Actions e rejeição do push no remoto fazem parte do piloto pendente.
+- O catálogo e a skill em `.ia` passaram na verificação de links internos e no validador oficial de formato `quick_validate.py`.
