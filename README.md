@@ -2,7 +2,7 @@
 
 Repositório-modelo (GitHub Template Repository) com a base de versionamento, colaboração, revisão e verificação inicial para novos projetos. É agnóstico de linguagem: cada projeto acrescenta só a configuração da sua stack ([`docs/perfis.md`](docs/perfis.md)).
 
-> A integração da base, a configuração do GitHub e o piloto estão **pendentes**. Consulte o diagnóstico e as prioridades em [`MELHORIAS.MD`](MELHORIAS.MD).
+> A base está integrada em `main` e o template do GitHub está habilitado. A primeira release pública aguarda decisão de licença. Consulte os controles aplicados e as evidências em [`MELHORIAS.MD`](MELHORIAS.MD).
 
 ## O que vem na base
 

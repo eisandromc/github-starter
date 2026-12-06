@@ -1,6 +1,6 @@
 # Adoção do modelo
 
-Ordem de configuração, checklist de Settings, matriz solo/equipe e roteiro do piloto. Controles marcados como **PENDENTE** ainda não foram aplicados nem verificados no GitHub. Use **BLOQUEADO** para dependência identificada e **ATIVO** só depois de conferir o controle na interface.
+Ordem de configuração, checklist de Settings, matriz solo/equipe e roteiro do piloto. As tabelas servem como checklist em um novo destino. O estado do starter está em [`MELHORIAS.MD`](../MELHORIAS.MD). Use **BLOQUEADO** para dependência identificada e **ATIVO** depois de confirmar o controle no GitHub.
 
 ## 1. Decisões iniciais
 
@@ -60,7 +60,7 @@ A disponibilidade varia com a visibilidade, o plano e as políticas da organiza�
 
 ## 5. Matriz solo e equipe
 
-- **Solo:** mantenha **0 aprovações**, pois o autor não pode aprovar seu próprio PR. O fluxo exige PR, check verde e bloqueio de push direto, force push e exclusão.
+- **Solo:** mantenha **0 aprovações**, pois o autor não pode aprovar seu próprio PR. As branches protegidas exigem PR e check verde. Force push, exclusão e push de mudanças sem PR são bloqueados.
 - **Equipe:** suba para 1 aprovação e exija revisão de Code Owners. Cadastre no `CODEOWNERS` um time visível com acesso de escrita ou mantenedores elegíveis. Confirme que há um revisor elegível além do autor.
 
 ## 6. Roteiro e evidências do piloto
@@ -73,7 +73,7 @@ A disponibilidade varia com a visibilidade, o plano e as políticas da organiza�
 | CI com sucesso e falha | PR passa com a base íntegra; remover um arquivo essencial em commit separado faz falhar; restaurar volta a passar |
 | Commits locais | Com o hook ativo, `ajustes diversos` é rejeitado e `chore(git): testar regra de commits` é aceito |
 | Título do PR e squash | Título fora do padrão falha em `estrutura-git`; editar só o título reexecuta o check; o commit de squash conserva o título |
-| Push direto | No derivado descartável, faça a tentativa com um commit novo e inofensivo e uma conta com escrita sem bypass. Confirme rejeição e SHA remoto intacto em `main` e, no perfil de promoção, em `test`. |
+| Push sem PR | No derivado descartável, faça a tentativa com um commit novo e inofensivo que ainda não foi associado a um PR, usando uma conta com escrita sem bypass. Confirme rejeição e SHA remoto intacto em `main` e, no perfil de promoção, em `test`. |
 | Integração | Branch única integra em `main` por squash. Promoção usa merge commit em `develop → test → main` e preserva as branches permanentes. Check falho ou conversa pendente impede o merge. |
 | Configuração efetiva | Confira branches-alvo do perfil, force push e exclusão bloqueados e bypass vazio. |
 | Segurança | Responsável e canal privado identificados; recursos observados, habilitados ou bloqueados pelo plano |
