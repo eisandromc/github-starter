@@ -1,0 +1,4 @@
+# tipo(escopo): descrição curta no infinitivo
+# Exemplo: fix(auth): renovar token expirado
+# Escopo opcional. Separe o corpo do título com uma linha em branco.
+# Para incompatibilidade, use ! no título e explique a migração.

@@ -1,0 +1,28 @@
+# Sistema operacional e arquivos temporários do editor
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Configuração local com valores de ambiente
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Credenciais e chaves (nunca versionar; use Secrets do GitHub)
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa
+id_rsa.*
+id_ecdsa
+id_ed25519
+id_ed25519.*
+.secrets
+.secrets/
+service-account*.json
+.certs/

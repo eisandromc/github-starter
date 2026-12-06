@@ -1,0 +1,16 @@
+name: Propor melhoria
+description: Descreva uma necessidade e o resultado esperado.
+title: "[Melhoria] "
+body:
+  - type: textarea
+    id: necessidade
+    attributes:
+      label: Necessidade e contexto
+    validations:
+      required: true
+  - type: textarea
+    id: aceite
+    attributes:
+      label: Resultado esperado e critérios de aceite
+    validations:
+      required: true
